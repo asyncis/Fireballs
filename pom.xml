@@ -6,7 +6,7 @@
 
     <groupId>com.github.asyncis</groupId>
     <artifactId>fireballs</artifactId>
-    <version>2.1.0</version>
+    <version>1.0.0</version>
     <repositories>
         <repository>
             <id>spigot-repo</id>

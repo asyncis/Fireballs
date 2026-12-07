@@ -16,7 +16,7 @@ With MBedwars installed, its special Fireball item also uses the configured cool
 
 ## Install
 
-1. Copy `target/fireballs-2.1.0.jar` into the server's `plugins` folder.
+1. Copy `target/fireballs.jar` into the server's `plugins` folder.
 2. Restart the server.
 3. Edit `plugins/Fireballs/config.yml` to tune the settings.
 
