@@ -1,0 +1,16 @@
+# Maven build output
+target/
+dependency-reduced-pom.xml
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Compiled/build artifacts
+*.class
+out/
+
+# Editor and OS metadata
+.vscode/
+.DS_Store
+Thumbs.db

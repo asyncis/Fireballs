@@ -1,0 +1,68 @@
+# Fireball hit behavior
+Knockback:
+  # When false, custom damage and knockback are skipped; Bukkit/MBedwars handles the hit.
+  enabled: true
+  # Maximum distance from the blast to the player's eyes, in blocks.
+  # At or beyond this distance the hit is cancelled, including its damage.
+  # Example: with 4.0, a target 3.9 blocks away is affected; one 4.0 blocks away is not.
+  # Knockback inside this range falls off with distance, but stays at least 60% of full strength.
+  # Keep this above 0; 0 or less cancels every hit.
+  radius: 4.0
+  # Ticks to wait before applying the push (20 ticks = 1 second).
+  # Force strength is based on the hit distance immediately; push direction uses the
+  # player's position after the delay. Example: 2 waits about 0.1 seconds; negatives act as 0.
+  hit-delay-ticks: 0
+  Self:
+    # Damage dealt when the fireball hits its thrower (2 damage = 1 heart).
+    damage: 1
+    # Base push strength. Changing 1.0 to 1.5 scales the force by 50%.
+    strength: 0.9
+    # Scales the sideways (X/Z) part of the push. 2.0 doubles that part.
+    horizontal-multiplier: 2.50
+    # Scales the up/down (Y) part of the push. 1.5 makes it 50% stronger.
+    vertical-multiplier: 1.62
+  # Scales the horizontal force component parallel to the direction behind the player's view.
+  # A nearly backward push is scaled once. While looking 10-60 degrees upward,
+  # that component is scaled again (0.6 x 0.6 = 0.36).
+  # Despite the setting name, the extra angle check is upward, not downward.
+  backward-downward-horizontal-multiplier: 0.6
+  Other:
+    # Damage for a non-self fireball hit (2 damage = 1 heart).
+    damage: 2
+    # Base push strength for non-self hits. Changing 1.0 to 1.5 scales force by 50%.
+    strength: 1.45
+    # Scales the sideways (X/Z) part of the push.
+    horizontal-multiplier: 1.25
+    # Scales the up/down (Y) part of the push.
+    vertical-multiplier: 0.95
+
+Cooldown:
+  # With MBedwars installed, prevents another special Fireball item use until the timer expires.
+  # Has no effect in standalone mode.
+  enabled: true
+  # Cooldown length in ticks (20 ticks = 1 second). Example: 40 is about 2 seconds.
+  # Use 1 or more; negative values are not valid scheduler delays.
+  time: 20
+
+# Fire placement runs 5 ticks after an explosion. Only air above solid blocks is eligible.
+# Blocks occupied by players or close to the shooter are skipped.
+Fire:
+  # Horizontal search radius around the blast. Values below 1 are treated as 1.
+  # Example: 2 checks eligible blocks up to 2 blocks away horizontally.
+  # The vertical search range is fixed: 1 block below through 2 blocks above the blast.
+  radius: 1
+  # Chance per eligible block, from 0 to 1. Example: 0.25 gives each block a 25% chance.
+  # Values outside the range are clamped. 0 disables placement; 1 attempts every eligible block.
+  chance: 0.05
+  # Maximum time placed fire remains, in ticks (20 ticks = 1 second). Minimum is 1 tick.
+  # Example: 100 is about 5 seconds at 20 ticks per second.
+  duration-ticks: 300
+
+Throw-Effects:
+  # With MBedwars installed, applies these effects when a special Fireball item is used.
+  # Has no effect in standalone mode.
+  enabled: true
+  # Format: EFFECT_NAME:duration-in-ticks:amplifier.
+  # Amplifier starts at 0, so SLOW:20:1 is Slowness II for 1 second.
+  effects:
+  - 'SLOW:20:1'

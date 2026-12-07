@@ -1,0 +1,18 @@
+name: Fireballs
+version: 2.1.0
+authors: [Ashley]
+main: com.github.asyncis.fireballs.FireballsPlugin
+description: Fireball mechanics for MBedwars
+softdepend: [MBedwars]
+commands:
+  fireballs:
+    description: Manage the Fireballs plugin
+    aliases: [fb, fbk, kb, FB-knockback]
+    usage: /<command> reload
+permissions:
+  fireballs.admin:
+    description: Allows reloading the Fireballs configuration
+    default: op
+  FBknockback.admin:
+    description: Legacy permission for reloading the Fireballs configuration
+    default: op
